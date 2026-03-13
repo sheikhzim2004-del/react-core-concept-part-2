@@ -23,7 +23,7 @@ export default function Batsman(){
         <div>
             <h2>Plyer: Bangladesh</h2>
             <p>Scoor: {runs}</p><br />
-            <p>sixes: {sixes}</p>
+            <p >sixes: {sixes}</p>
             <button onClick={handleSingle}>Single</button>
             <button onClick={handleFour}>Four</button>
             <button onClick={handleSix}>Six</button>

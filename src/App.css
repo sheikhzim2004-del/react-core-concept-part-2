@@ -182,3 +182,26 @@
     border-right-color: var(--border);
   }
 }
+
+
+.card{
+  border: 2px solid gold;
+  border-radius: 20px;
+  padding: 10px;
+  margin: 10px;
+}
+
+.nestedCard{
+  border: 2px solid darkmagenta;
+  border-radius: 20px;
+  padding: 5px;
+  margin: 5px;
+  display: flex;
+  text-align: left;
+}
+
+.nestedCard div{
+  flex: 1;
+  background-color: aliceblue;
+  padding-left: 20px;
+}

@@ -1,10 +1,26 @@
+import { Suspense } from 'react'
 import './App.css'
 import Batsman from './batsmen'
 import Counter from './counter'
+import Users from './users'
+import Friends from './friends'
 
+
+
+const userFetch = fetch('https://jsonplaceholder.typicode.com/users').then(res => res.json());
+
+
+//async await fetch
+const friendsFetch = async()=>{
+  const res =await fetch('https://jsonplaceholder.typicode.com/users');
+  return res.json()
+}
 
 
 function App() {
+
+  const friendsPromiss = friendsFetch();
+
 
   function handleClick(){
     return alert('click successfull')
@@ -23,8 +39,15 @@ function App() {
         <div>
           <h1>Get started</h1>
 
-          <Batsman></Batsman>
+          <Suspense fallback={<h3>My Friends Are Coming...</h3>}>
+            <Friends friendsPromiss={friendsPromiss}></Friends>
+          </Suspense>
 
+          <Suspense fallback={<h3>Loding...</h3>}>
+            <Users userFetch={userFetch}></Users>
+          </Suspense>
+
+          <Batsman></Batsman>
           <Counter></Counter>
 
 
